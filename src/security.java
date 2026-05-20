@@ -18,6 +18,16 @@ public class security {
        int niveau = result.getSore();
 
 
+       if(scre<3){
+           System.out.println("Le Mot de passe est faible");
+       }
+       else {
+           System.out.println("Le Mot de passe est robuste: ");
+       }
+       System.out.println("Temps estimé de cassage :");
+
+       System.out.println(result.getCrakTimesDisplay());
+
 
 
    }
