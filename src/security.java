@@ -17,7 +17,7 @@ public class security {
 
        int niveau = result.getSore();
 
-
+       //condition de Verification du niveau de fiabiliter du mot de passe
        if(scre<3){
            System.out.println("Le Mot de passe est faible");
        }
