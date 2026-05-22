@@ -1,4 +1,5 @@
 import com.nulabinc.zxcvbn.Zxcvbn;
+import com.nulabinc.zxcvbn.Strength;
 import java.util.Scanner;
 
 
@@ -13,20 +14,20 @@ public class security {
        String motDPass = entrer.nextLine();
        Zxcvbn verifie = new Zxcvbn();
 
-       Strength result = zxcvbn.measure(motDPass);
+       Strength result = verifie.measure(motDPass);
 
-       int niveau = result.getSore();
+       int niveau = result.getScore();
 
        //condition de Verification du niveau de fiabiliter du mot de passe
-       if(scre<3){
+       if(niveau<3){
            System.out.println("Le Mot de passe est faible");
        }
        else {
            System.out.println("Le Mot de passe est robuste: ");
        }
-       System.out.println("Temps estimé de cassage :");
+       System.out.println("Temps mis pour casser le mot de passe :");
 
-       System.out.println(result.getCrakTimesDisplay());
+       System.out.println(result.getCrackTimesDisplay());
 
 
 
