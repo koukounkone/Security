@@ -8,10 +8,27 @@ public class security {
    public static void main(String[] args){
         //Entrer du mot de passe par l'utilisateur
        Scanner entrer= new Scanner(System.in);
+       System.out.println("Entrer la longueur du mot de passe : ");
+       int longueur= entrer.nextInt();
+       entrer.nextLine();
+
        System.out.println("Entrez un mot de passe svp : ");
 
        // Lecture et detection du niveau de fiabilité
        String motDPass = entrer.nextLine();
+
+       // Vérification de la longueur
+       while(motDPass.length() != longueur){
+
+           System.out.println("Erreur : le mot de passe ne contient pas "
+                   + longueur + " caractères.");
+
+           System.out.print("Entrez à nouveau votre mot de passe : ");
+
+           motDPass = entrer.nextLine();
+       }
+
+
        Zxcvbn verifie = new Zxcvbn();
 
        Strength result = verifie.measure(motDPass);
